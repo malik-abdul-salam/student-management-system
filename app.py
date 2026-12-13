@@ -14,7 +14,7 @@ class Student(db.Model):
 
 
 PAGE = """
-<h1>Student Management System</h1>
+<h1>Student Management System v2</h1>
 <h3>Add student</h3>
 <form method="post" action="/add">
   <input name="name" placeholder="Name" required>

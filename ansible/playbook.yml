@@ -1,0 +1,25 @@
+- name: Configure environment for Student App
+  hosts: local
+  tasks:
+    - name: Install dependencies
+      become: true
+      ansible.builtin.apt:
+        name:
+          - git
+          - curl
+        state: present
+        update_cache: true
+
+    - name: Create application directory
+      ansible.builtin.file:
+        path: "{{ ansible_env.HOME }}/student-app-env"
+        state: directory
+        mode: "0755"
+
+    - name: Configure application environment file
+      ansible.builtin.copy:
+        dest: "{{ ansible_env.HOME }}/student-app-env/app.env"
+        content: |
+          DATABASE_URL=postgresql+psycopg://student:student123@db:5432/studentdb
+          APP_PORT=5000
+        mode: "0644"
